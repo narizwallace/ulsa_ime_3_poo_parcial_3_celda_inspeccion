@@ -22,3 +22,15 @@ El catálogo (`map<string, unique_ptr<Dispositivo>>`). Si la clave no existe, `c
 
 **¿Quién es dueño de los clones y cuánto viven?**
 Cambiamos la decisión del tercer parcial: la celda deja de usar dispositivos ajenos (agregación) y pasa a ser **dueña** de ellos (composición, `vector<unique_ptr<Dispositivo>>`). El clon vive lo mismo que la celda que lo usa. Así evitamos punteros colgantes: ya no hay un `unique_ptr` temporal cuyo `.get()` quede guardado.
+
+## Delegación
+
+**¿Qué cambia y qué se repite entre dispositivos?**
+Se repite el esquema "medir un valor y decidir si se acepta". Cambia qué se mide (peso, largo, temperatura, defectos, dureza) y la regla (rangos distintos). La decisión es la parte que delegamos.
+
+**¿Qué responsabilidad se delega y a quién?**
+La decisión de aceptación se delega a un objeto `Criterio` (`CriterioRango`, `CriterioMaximo`). El dispositivo mide (por ejemplo, la báscula suma su desfase) y le pregunta al criterio `acepta(valor)`.
+
+**¿Se puede cambiar el colaborador en ejecución?**
+Sí: `cambiarCriterio(unique_ptr<Criterio>)`. Un criterio nulo se rechaza (regresa `false`) y se conserva el anterior, así el dispositivo nunca queda sin criterio. El constructor también rechaza uno nulo con una excepción.
+
