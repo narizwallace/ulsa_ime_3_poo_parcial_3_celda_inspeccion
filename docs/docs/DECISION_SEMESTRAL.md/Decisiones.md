@@ -19,3 +19,6 @@ Solo en `Dispositivo`, regresando `unique_ptr<Dispositivo>`. La celda y el catá
 
 **¿Quién es dueño de los prototipos y qué pasa si la clave no existe?**
 El catálogo (`map<string, unique_ptr<Dispositivo>>`). Si la clave no existe, `crear()` regresa `nullptr` y `agregarDispositivo(nullptr)` lo ignora, así el programa no se rompe. `registrar()` rechaza prototipos nulos y claves repetidas.
+
+**¿Quién es dueño de los clones y cuánto viven?**
+Cambiamos la decisión del tercer parcial: la celda deja de usar dispositivos ajenos (agregación) y pasa a ser **dueña** de ellos (composición, `vector<unique_ptr<Dispositivo>>`). El clon vive lo mismo que la celda que lo usa. Así evitamos punteros colgantes: ya no hay un `unique_ptr` temporal cuyo `.get()` quede guardado.
