@@ -7,3 +7,9 @@ Porque el constructor de copia que se ejecuta depende del tipo estático del pun
 
 **¿Qué regresa `clonar()` y quién es el dueño?**
 Regresa `std::unique_ptr<Dispositivo>`. Quien llama es el dueño de la copia y esta se libera sola al destruirse el `unique_ptr`, sin `delete` manual. Elegimos `unique_ptr` sobre puntero crudo para que cada clon tenga exactamente un dueño. No usamos retorno covariante porque no funciona con `unique_ptr` (nota del ejemplo 09); todas las derivadas regresan `unique_ptr<Dispositivo>`.
+
+**¿Mismo id o id nuevo?**
+Id nuevo: `clonar(const std::string& nuevoId)`. El reporte guarda los rechazos en un `map<string,int>` indexado por id, y `main` compara contra un reporte esperado con ids como `B-01` o `P-01`. Si dos dispositivos de la celda tuvieran el mismo id, sus rechazos se sumarían en una sola entrada y no se distinguiría cuál rechazó. Por eso el que arma la celda decide el id de cada clon.
+
+**Si se clona una báscula (o un perfilómetro) ya calibrada, ¿el clon sale calibrado?**
+Sí, porque el constructor de copia copia el `desfase_`. Es el comportamiento correcto de una copia fiel. En nuestro flujo los prototipos nunca se calibran (la celda calibra sus clones en `iniciarTurno()`), así que todo clon nuevo sale con el desfase de fábrica.
