@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #include <vector>
 
 #include "Dispositivo.h"
@@ -10,11 +11,11 @@ namespace calidad {
 
 class CeldaInspeccion {
 private:
-    std::vector<Dispositivo*> dispositivos_;  // agregación: la celda no es dueña
-    ReporteTurno reporte_;                    // composición: vive y muere con la celda
+    std::vector<std::unique_ptr<Dispositivo>> dispositivos_;  // composicion: la celda es DUEÑA de sus clones
+    ReporteTurno reporte_;                                    // composicion: vive y muere con la celda
 
 public:
-    void agregarDispositivo(Dispositivo* d);
+    void agregarDispositivo(std::unique_ptr<Dispositivo> d);  // recibe la propiedad del clon
     void iniciarTurno();
     bool procesar(const Pieza& pieza);
     const ReporteTurno& reporte() const;
