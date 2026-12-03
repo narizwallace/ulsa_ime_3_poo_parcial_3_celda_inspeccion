@@ -1,23 +1,27 @@
 #include "CalibradorLaser.h"
 
-namespace calidad
-{
+#include "CriterioRango.h"
 
-    CalibradorLaser::CalibradorLaser(const std::string &id)
-        : Dispositivo(id), desfase_(-0.3) {}
+namespace calidad {
 
-    bool CalibradorLaser::inspeccionar(const Pieza &pieza) const
-    {
-        double medido = pieza.largo() + desfase_;
-        return medido >= 49.5 && medido <= 50.5;
-    }
+CalibradorLaser::CalibradorLaser(const std::string& id)
+    : Dispositivo(id, std::make_unique<CriterioRango>(49.5, 50.5)), desfase_(-0.3) {}
 
-    std::string CalibradorLaser::descripcion() const { return "Calibrador laser"; }
+bool CalibradorLaser::inspeccionar(const Pieza& pieza) const {
+    return evaluar(pieza.largo() + desfase_);
+}
 
-    bool CalibradorLaser::calibrar()
-    {
-        desfase_ = 0.0;
-        return true;
-    }
+std::string CalibradorLaser::descripcion() const { return "Calibrador laser"; }
 
-} // namespace calidad
+bool CalibradorLaser::calibrar() {
+    desfase_ = 0.0;
+    return true;
+}
+
+std::unique_ptr<Dispositivo> CalibradorLaser::clonar(const std::string& nuevoId) const {
+    auto copia = std::make_unique<CalibradorLaser>(*this);
+    copia->asignarId(nuevoId);
+    return copia;
+}
+
+}  // namespace calidad
