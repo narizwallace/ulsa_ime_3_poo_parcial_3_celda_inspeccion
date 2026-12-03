@@ -13,3 +13,9 @@ Id nuevo: `clonar(const std::string& nuevoId)`. El reporte guarda los rechazos e
 
 **Si se clona una báscula (o un perfilómetro) ya calibrada, ¿el clon sale calibrado?**
 Sí, porque el constructor de copia copia el `desfase_`. Es el comportamiento correcto de una copia fiel. En nuestro flujo los prototipos nunca se calibran (la celda calibra sus clones en `iniciarTurno()`), así que todo clon nuevo sale con el desfase de fábrica.
+
+**Herencia múltiple: ¿dónde se declara `clonar()`?**
+Solo en `Dispositivo`, regresando `unique_ptr<Dispositivo>`. La celda y el catálogo trabajan con `Dispositivo*`, y `Bascula`, `CalibradorLaser` y `perfilometro` siguen siendo `Calibrable` (el clon es un objeto completo del mismo tipo, por lo que el `dynamic_cast<Calibrable*>` sigue funcionando). `Calibrable` es una capacidad y no necesita saber clonar; por eso no cambió.
+
+**¿Quién es dueño de los prototipos y qué pasa si la clave no existe?**
+El catálogo (`map<string, unique_ptr<Dispositivo>>`). Si la clave no existe, `crear()` regresa `nullptr` y `agregarDispositivo(nullptr)` lo ignora, así el programa no se rompe. `registrar()` rechaza prototipos nulos y claves repetidas.
