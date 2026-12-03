@@ -1,20 +1,27 @@
 #include "Bascula.h"
-namespace calidad
-{
 
-    Bascula::Bascula(const std::string &id) : Dispositivo(id), desfase_(0.4) {}
+#include "CriterioRango.h"
 
-    bool Bascula::inspeccionar(const Pieza &pieza) const
-    {
-        double medido = pieza.peso() + desfase_;
-        return medido >= 10.0 && medido <= 15.0;
-    }
-    std::string Bascula::descripcion() const { return "Bascula"; }
+namespace calidad {
 
-    bool Bascula::calibrar()
-    {
-        desfase_ = 0.0;
-        return true;
-    }
+Bascula::Bascula(const std::string& id)
+    : Dispositivo(id, std::make_unique<CriterioRango>(10.0, 15.0)), desfase_(0.4) {}
 
+bool Bascula::inspeccionar(const Pieza& pieza) const {
+    return evaluar(pieza.peso() + desfase_);  
 }
+
+std::string Bascula::descripcion() const { return "Bascula"; }
+
+bool Bascula::calibrar() {
+    desfase_ = 0.0;
+    return true;
+}
+
+std::unique_ptr<Dispositivo> Bascula::clonar(const std::string& nuevoId) const {
+    auto copia = std::make_unique<Bascula>(*this);  
+    copia->asignarId(nuevoId);
+    return copia;
+}
+
+}  // namespace calidad
