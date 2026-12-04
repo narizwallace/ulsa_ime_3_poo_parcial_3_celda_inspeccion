@@ -2,99 +2,131 @@
 
 Proyecto del Parcial 3 de Programación Orientada a Objetos.
 
-La guía completa del proyecto está en [PROYECTO.md](PROYECTO.md). Léanla antes de empezar.
-
 ## 1. Equipo
 
 | Integrante | Matrícula | Nombre | Usuario de GitHub | Clase |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
-| 6 (solo equipo de seis) | | | | |
+| 1 | 25218 | Néstor Hiram López Valdovinos | nestor-lopez-07 | Bascula |
+| 2 | 25160 | Brayan Alberto | brayanlopez-ux | CalibradorLaser |
+| 3 | 25029 | Daniel | danielhernandez-commitsD | CamaraVision |
+| 4 | 25128 | Diego | Mena18-IME | SensorTemperatura |
+| 5 | 25162 | Arturo | Pendiente |Durometro |
+| 6 | 25085 | Jorge | Jorge-Sadurni |ReporteTurno  |
 
 ## 2. Cómo compilar y ejecutar
 
-Escriban el comando exacto que usa el equipo para compilar y el comando para ejecutar.
+Desde la raíz del repositorio:
 
-[Inserta aquí tu respuesta]
+```powershell
+g++ -Wall -Wextra -std=c++17 -Iinclude src/*.cpp -o celda.exe
+.\celda.exe
+```
+
+Los dos experimentos se compilan y ejecutan por separado:
+
+```powershell
+g++ -Wall -Wextra -std=c++17 experimentos/memoria.cpp -o memoria.exe
+.\memoria.exe
+
+g++ -Wall -Wextra -std=c++17 experimentos/destructores.cpp -o destructores.exe
+.\destructores.exe
+```
 
 ## 3. Contrato de `Dispositivo` y `Calibrable`
 
 **¿Qué errores dio el compilador al compilar el repositorio base y qué significaba cada uno?**
 
-[Inserta aquí tu respuesta]
+- `class Dispositivo` no tenía el miembro `descripcion`: `iniciarTurno()` llama a `d->descripcion()` y ese método no existía.
+- `class Calibrable` no tenía el miembro `calibrar`: `iniciarTurno()` llama a `c->calibrar()` y ese método no existía.
+- El tipo fuente no era polimórfico: `dynamic_cast<Calibrable*>(d)` exige que `Dispositivo` tenga al menos un método virtual.
+- Las clases `CeldaInspeccion.h` y `ReporteTurno` estaban incompletas, pero la celda las utiliza.
 
-**¿Qué métodos agregaron a `Dispositivo`? ¿Cuáles son virtuales puros, cuáles son `const` y por qué el destructor es virtual?**
+**¿Qué métodos agregaron a Dispositivo? ¿Cuáles son virtuales puros, cuáles son const y por qué el destructor es virtual?**
 
-[Inserta aquí tu respuesta]
+- `inspeccionar(const Pieza&) const`: es virtual puro y `const`. Un dispositivo no modifica la pieza ni su propio estado al medir. Recibe `const&` para no copiar.
+- `descripcion() const`: es virtual puro y `const`, ya que solo consulta información.
+- Al tener métodos virtuales puros, la clase `Dispositivo` es abstracta y no se puede crear un objeto genérico.
+- El destructor es virtual para que `delete` mediante un `Dispositivo*` llame al destructor de la clase derivada. Además, hace que la clase sea polimórfica y permite usar `dynamic_cast`.
 
-**¿Qué agregaron a `Calibrable` y por qué no tiene atributos?**
+**¿Qué agregaron a Calibrable y por qué no tiene atributos?**
 
-[Inserta aquí tu respuesta]
+- Agregamos `virtual bool calibrar() = 0` y un destructor virtual.
+- Es una capacidad (interfaz), no un objeto con estado. El desfase pertenece a cada dispositivo concreto, así que cada uno lo guarda y lo corrige a su manera.
 
 ## 4. Cálculo a mano del reporte
 
-Turno de 12 piezas, con la celda ya calibrada. Escriban `ACEPTA` o `RECHAZA` por dispositivo. La columna D-01 solo la llena el equipo de seis.
+Turno de 12 piezas, con los desfases ya corregidos por la calibración. `Bascula` mide `peso + desfase` y el desfase queda en `0.0`; `CalibradorLaser` mide `largo + desfase` y el desfase queda en `0.0`.
 
 | Pieza | B-01 | L-01 | V-01 | T-01 | D-01 | Resultado |
 | --- | --- | --- | --- | --- | --- | --- |
-| P-01 | | | | | | |
-| P-02 | | | | | | |
-| P-03 | | | | | | |
-| P-04 | | | | | | |
-| P-05 | | | | | | |
-| P-06 | | | | | | |
-| P-07 | | | | | | |
-| P-08 | | | | | | |
-| P-09 | | | | | | |
-| P-10 | | | | | | |
-| P-11 | | | | | | |
-| P-12 | | | | | | |
+| P-01 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
+| P-02 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
+| P-03 | RECHAZA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZADA |
+| P-04 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
+| P-05 | ACEPTA | RECHAZA | ACEPTA | ACEPTA | ACEPTA | RECHAZADA |
+| P-06 | ACEPTA | ACEPTA | RECHAZA | ACEPTA | ACEPTA | RECHAZADA |
+| P-07 | ACEPTA | ACEPTA | ACEPTA | RECHAZA | ACEPTA | RECHAZADA |
+| P-08 | RECHAZA | RECHAZA | RECHAZA | ACEPTA | ACEPTA | RECHAZADA |
+| P-09 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | RECHAZADA |
+| P-10 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | RECHAZA | RECHAZADA |
+| P-11 | ACEPTA | ACEPTA | ACEPTA | RECHAZA | ACEPTA | RECHAZADA |
+| P-12 | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTA | ACEPTADA |
 
-**Reporte esperado (inspeccionadas, aceptadas, rechazadas y rechazos por dispositivo):**
+**Reporte esperado del equipo de 6:**
 
-[Inserta aquí tu respuesta]
+| Concepto | Cantidad |
+| --- | ---: |
+| Inspeccionadas | 12 |
+| Aceptadas | 4 |
+| Rechazadas | 8 |
+| Rechazos B-01 | 2 |
+| Rechazos D-01 | 2 |
+| Rechazos L-01 | 2 |
+| Rechazos T-01 | 2 |
+| Rechazos V-01 | 2 |
 
-**¿Coincide con lo que imprime el programa? Si no coincidió al primer intento, ¿qué encontraron y cómo lo corrigieron?**
+El resultado coincide con las reglas del proyecto: P-01, P-02, P-04 y P-12 son aceptadas; las otras ocho piezas tienen al menos un rechazo. P-08 suma rechazos a B-01, L-01 y V-01.
 
-[Inserta aquí tu respuesta]
+**Contraste con el programa:**
+
+La ejecución produjo 12 piezas inspeccionadas, 4 aceptadas y 8 rechazadas, con 2 rechazos por cada dispositivo. El programa terminó con `Reporte correcto`.
 
 ## 5. Diagrama de clases
 
-Diagrama de clases de la solución completa, hecho en draw.io. Guarden la imagen en la raíz del repositorio como `diseno_solucion.png`.
+El diagrama completo debe guardarse en la raíz como `diseno_solucion.png`. Debe incluir `Dispositivo` como clase abstracta, `Calibrable` como interfaz, herencia múltiple en `Bascula` y `CalibradorLaser`, composición entre `CeldaInspeccion` y `ReporteTurno`, agregación hacia `Dispositivo`, dependencia hacia `Pieza`, virtuales puros, destructor virtual, `override` y `SensorTemperatura` como `final`.
 
-![Diagrama de clases](diseno_solucion.png)
+![Diagrama de clases](diseño_solucion.png)
 
 ## 6. Documentación individual
 
 | Integrante | Documentación de su clase | Rama del reto opcional |
 | --- | --- | --- |
-| | `docs/<matrícula>/<Clase>.md` | `<matrícula>` o "No" |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Néstor Hiram López Valdovinos | `docs/25218/Bascula.md` | No |
+| Brayan Alberto | `docs/25160/CalibradorLaser.md` | No |
+| Daniel | `docs/25029/CamaraVision.md` | No |
+| Diego | `docs/<matrícula>/SensorTemperatura.md` | No |
+| Arturo | `docs/<matrícula>/ReporteTurno.md` | No |
+| Jorge | `docs/<matrícula>/Durometro.md` | No |
 
-Los resultados de los experimentos están en [docs/experimentos.md](docs/experimentos.md).
+Los resultados de los experimentos deben estar documentados en [docs/experimentos.md](docs/experimentos.md).
 
 ## 7. Prueba de extensibilidad
 
-Practiquen agregar un dispositivo nuevo antes de entregar.
+La prueba consistirá en crear una clase nueva que herede de `Dispositivo`, implementar `inspeccionar()` y `descripcion()`, crearla en `main` y agregarla con `celda.agregarDispositivo()`. No debe ser necesario modificar `CeldaInspeccion` ni `procesar()`: la celda solo trabaja con el contrato `Dispositivo` y ejecuta cada método por binding dinámico.
 
-**¿Qué archivos tuvieron que crear o modificar? ¿Tuvieron que tocar `CeldaInspeccion`?**
+**Resultado esperado:**
 
-[Inserta aquí tu respuesta]
+- Archivos nuevos: un encabezado `include/*.h` y una implementación `src/*.cpp`.
+- Archivo modificado: `main.cpp`, únicamente para crear y agregar el dispositivo.
+- `CeldaInspeccion`: no debe modificarse.
+- El reporte esperado puede cambiar durante la prueba, pero debe restaurarse antes de la entrega.
 
 ## 8. Reflexión del equipo
 
-**¿Qué aprendieron en este proyecto?**
+**¿Qué aprendimos en este proyecto?**
 
-[Inserta aquí tu respuesta]
+polimorfismo con métodos virtuales puros; herencia múltiple con dynamic_cast como cross-cast; por qué el destructor debe ser virtual; qué es el object slicing; diferencia entre composición y agregación.
 
-**¿Qué cambiarían de su proceso de trabajo como equipo?**
+**¿Qué cambiaríamos de nuestro proceso de trabajo como equipo?**
 
-[Inserta aquí tu respuesta]
+definir el contrato de Dispositivo y Calibrable el primer día, antes de repartir clases, y hacer commits más pequeños y frecuentes con git pull antes de empezar.

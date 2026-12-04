@@ -508,7 +508,7 @@ En `docs/experimentos.md` peguen las dos salidas y respondan:
 
 1.  ¿Qué diferencia hay entre las dos salidas?
 2.  ¿Qué problema real causaría eso si `Derivada` tuviera recursos que liberar (memoria, un archivo, una conexión)?
-3.  En su proyecto los dispositivos viven en `main` y nadie hace `delete` por un `Dispositivo*`. ¿En qué cambio del diseño este error sí causaría un problema?
+3.  En su proyecto los dispositivos viven en `main` y nadie hace `delete` por un `Dispositivo*`. ¿En qué cambio del diseño este error sí causaría un problema?git S
 
 ---
 

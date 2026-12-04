@@ -340,3 +340,18 @@ La calificación máxima es **100**.
 ☐ Cada integrante tiene commits en `semestral`.  
 ☐ La presentación está preparada, con el tema asignado.  
 ☐ Viernes 4: revisión. Sábado 5: entrega en Classroom.
+---
+## ¿Se puede cambiar el colaborador en ejecución?
+Sí: `cambiarCriterio(unique_ptr<Criterio>)`. Un criterio nulo se rechaza (regresa `false`) y se conserva el anterior, así el dispositivo nunca queda sin criterio. El constructor también rechaza uno nulo con una excepción.
+
+## Al clonar, ¿el clon comparte al colaborador o tiene su propia copia?
+Su propia copia (copia profunda): el constructor de copia protegido de `Dispositivo` hace `criterio_->clonar()`. Si se compartiera un puntero, cambiar el criterio de un clon alteraría a su prototipo y a los demás clones (problema de la copia superficial, ejemplo 10). Lo comprobamos en `pruebas/pruebas_semestral.cpp`.
+
+## ¿Y solo con herencia?
+Habría que crear una clase por cada combinación de dispositivo y regla (por ejemplo `BasculaRango10_15`, `BasculaRango10_16`, `PerfilometroRango49_7...`) y cambiar la regla en ejecución sería imposible porque el tipo se fija al crear el objeto. El número de clases crece multiplicando dispositivos por reglas.
+
+## Ventajas y desventajas
+| | Ventajas | Desventajas |
+|---|---|---|
+| Prototipos | Armar celdas sin conocer tipos concretos; los dispositivos ya configurados se copian | Cada clase nueva debe implementar `clonar()`; hay que cuidar la copia profunda |
+| Delegación | Reglas intercambiables sin heredar; menos clases | Un objeto más por dispositivo y una llamada indirecta más |
