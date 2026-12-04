@@ -1,4 +1,4 @@
-// src/CriterioMaximo.cpp
+
 #include "CriterioMaximo.h"
 
 namespace calidad {

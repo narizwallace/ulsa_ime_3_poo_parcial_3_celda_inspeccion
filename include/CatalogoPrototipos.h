@@ -10,7 +10,7 @@ namespace calidad {
 
 class CatalogoPrototipos {
 private:
-    std::map<std::string, std::unique_ptr<Dispositivo>> prototipos_;  // el catalogo es DUEÑO
+    std::map<std::string, std::unique_ptr<Dispositivo>> prototipos_;  
 
 public:
     bool registrar(const std::string& clave, std::unique_ptr<Dispositivo> prototipo);

@@ -11,11 +11,11 @@ namespace calidad {
 
 class CeldaInspeccion {
 private:
-    std::vector<std::unique_ptr<Dispositivo>> dispositivos_;  // composicion: la celda es DUEÑA de sus clones
-    ReporteTurno reporte_;                                    // composicion: vive y muere con la celda
+    std::vector<std::unique_ptr<Dispositivo>> dispositivos_;  
+    ReporteTurno reporte_;                                    
 
 public:
-    void agregarDispositivo(std::unique_ptr<Dispositivo> d);  // recibe la propiedad del clon
+    void agregarDispositivo(std::unique_ptr<Dispositivo> d);  
     void iniciarTurno();
     bool procesar(const Pieza& pieza);
     const ReporteTurno& reporte() const;

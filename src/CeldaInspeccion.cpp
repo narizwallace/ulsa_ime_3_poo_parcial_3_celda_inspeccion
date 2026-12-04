@@ -10,7 +10,7 @@ namespace calidad {
 void CeldaInspeccion::iniciarTurno() {
     std::cout << "=== Inicio de turno ===\n";
     for (const auto& d : dispositivos_) {
-        // ¿Este dispositivo tambien es Calibrable? (cross-cast con herencia multiple)
+        
         if (Calibrable* c = dynamic_cast<Calibrable*>(d.get())) {
             std::cout << "Calibrando " << d->id() << " (" << d->descripcion() << ") ... "
                       << (c->calibrar() ? "OK" : "FALLA") << '\n';

@@ -5,7 +5,7 @@
 namespace calidad
 {
 
-    // Colaborador al que los dispositivos le delegan la decision "este valor medido, ¿se acepta?".
+    
     class Criterio
     {
     public:

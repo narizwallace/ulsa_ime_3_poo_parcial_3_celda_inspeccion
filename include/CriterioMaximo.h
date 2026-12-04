@@ -1,4 +1,4 @@
-// include/CriterioMaximo.h
+
 #pragma once
 
 #include <memory>

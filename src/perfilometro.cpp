@@ -10,7 +10,7 @@ namespace calidad
 
     bool perfilometro::inspeccionar(const Pieza &pieza) const
     {
-        return evaluar(pieza.largo() + desfase_); // mide el perfilometro, decide el criterio
+        return evaluar(pieza.largo() + desfase_); 
     }
 
     std::string perfilometro::descripcion() const { return "Perfilometro"; }
@@ -23,8 +23,7 @@ namespace calidad
 
     std::unique_ptr<Dispositivo> perfilometro::clonar(const std::string &nuevoId) const
     {
-        auto copia = std::make_unique<perfilometro>(*this); // copia desfase_ y clona el criterio
-        copia->asignarId(nuevoId);
+        auto copia = std::make_unique<perfilometro>(*this); 
         return copia;
     }
 

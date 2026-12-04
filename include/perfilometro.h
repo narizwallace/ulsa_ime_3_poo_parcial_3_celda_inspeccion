@@ -12,7 +12,7 @@ namespace calidad
     class perfilometro : public Dispositivo, public Calibrable
     {
     private:
-        double desfase_; // mm
+        double desfase_; 
 
     public:
         explicit perfilometro(const std::string &id);

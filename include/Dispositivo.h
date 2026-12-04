@@ -23,7 +23,7 @@ namespace calidad
 
     void asignarId(const std::string& id) { id_ = id; }
 
-    // Delegacion: el dispositivo mide, el criterio decide.
+    
     bool evaluar(double valor) const { return criterio_->acepta(valor); }
 
 public:
