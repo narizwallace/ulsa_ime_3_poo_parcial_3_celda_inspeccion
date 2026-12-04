@@ -1,6 +1,7 @@
 // main.cpp: punto de entrada del programa. Lo completa el equipo.
 // Revisen la sección "main.cpp" de la Fase 3 en PROYECTO.md.
 #include <iostream>
+#include <memory>
 
 #include "Bascula.h"
 #include "CalibradorLaser.h"
@@ -14,20 +15,13 @@
 
 
 int main() {
-    calidad::Bascula bascula("B-01");
-    calidad::CalibradorLaser laser("L-01");
-    calidad::CamaraVision camara("V-01");
-    calidad::SensorTemperatura sensor("T-01");
-    calidad::Durometro durometro("D-01");
-    calidad::perfilometro perfilometro("P-01");
-
     calidad::CeldaInspeccion celda;
-    celda.agregarDispositivo(&bascula);
-    celda.agregarDispositivo(&laser);
-    celda.agregarDispositivo(&camara);
-    celda.agregarDispositivo(&sensor);
-    celda.agregarDispositivo(&durometro);
-    celda.agregarDispositivo(&perfilometro);
+    celda.agregarDispositivo(std::make_unique<calidad::Bascula>("B-01"));
+    celda.agregarDispositivo(std::make_unique<calidad::CalibradorLaser>("L-01"));
+    celda.agregarDispositivo(std::make_unique<calidad::CamaraVision>("V-01"));
+    celda.agregarDispositivo(std::make_unique<calidad::SensorTemperatura>("T-01"));
+    celda.agregarDispositivo(std::make_unique<calidad::Durometro>("D-01"));
+    celda.agregarDispositivo(std::make_unique<calidad::perfilometro>("P-01"));
 
     celda.iniciarTurno();
 
