@@ -1,15 +1,22 @@
 #include "Durometro.h"
 
-namespace calidad
-{
+#include "CriterioRango.h"
 
-    Durometro::Durometro(const std::string &id) : Dispositivo(id) {}
+namespace calidad {
 
-    bool Durometro::inspeccionar(const Pieza &pieza) const
-    {
-        return pieza.dureza() >= 45.0 && pieza.dureza() <= 60.0;
-    }
+Durometro::Durometro(const std::string& id)
+    : Dispositivo(id, std::make_unique<CriterioRango>(45.0, 60.0)) {}
 
-    std::string Durometro::descripcion() const { return "Durometro"; }
+bool Durometro::inspeccionar(const Pieza& pieza) const {
+    return evaluar(pieza.dureza());
+}
 
-} // namespace calidad
+std::string Durometro::descripcion() const { return "Durometro"; }
+
+std::unique_ptr<Dispositivo> Durometro::clonar(const std::string& nuevoId) const {
+    auto copia = std::make_unique<Durometro>(*this);
+    copia->asignarId(nuevoId);
+    return copia;
+}
+
+}  // namespace calidad

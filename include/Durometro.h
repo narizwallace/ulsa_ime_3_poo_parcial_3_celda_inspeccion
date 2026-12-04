@@ -1,5 +1,6 @@
 #pragma once
 
+#include <memory>
 #include <string>
 
 #include "Dispositivo.h"
@@ -12,6 +13,7 @@ public:
 
     bool inspeccionar(const Pieza& pieza) const override;
     std::string descripcion() const override;
+    std::unique_ptr<Dispositivo> clonar(const std::string& nuevoId) const override;
 };
 
 }  // namespace calidad
